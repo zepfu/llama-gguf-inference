@@ -42,6 +42,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Changed
 
 - Auto-update documentation [skip ci]
+  ([b67d4b2](https://github.com/zepfu/llama-gguf-inference/commit/b67d4b2e156be5cf65a2f4883667d1c47a9d5d4a))
+- Auto-update documentation [skip ci]
   ([cfe90ee](https://github.com/zepfu/llama-gguf-inference/commit/cfe90ee80440d165e5366460df826c384a8cc57d))
 - Auto-update documentation [skip ci]
   ([b4d80fb](https://github.com/zepfu/llama-gguf-inference/commit/b4d80fb16e8b2f403d3d2ca83e2b31b571b5556d))
