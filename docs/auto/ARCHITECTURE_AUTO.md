@@ -1,6 +1,6 @@
 # Architecture (Auto-Generated)
 
-**Generated:** 2026-12-15 06:18:36 **Project:** /home/runner/work/llama-gguf-inference/llama-gguf-inference
+**Generated:** 2026-12-21 18:43:28 **Project:** /home/runner/work/llama-gguf-inference/llama-gguf-inference
 
 ## Overview
 
@@ -57,17 +57,17 @@ stateDiagram-v2
 ```mermaid
 architecture-beta
     group tests(cloud)[Tests]
-        service tests___init__(server)[__init__] in tests
-        service tests_test_benchmark(server)[test_benchmark] in tests
         service tests_test_gateway(server)[test_gateway] in tests
+        service tests_test_key_mgmt(server)[test_key_mgmt] in tests
+        service tests_test_benchmark(server)[test_benchmark] in tests
+    end
+    group scripts(cloud)[Scripts]
+        service scripts_benchmark(server)[benchmark] in scripts
+        service scripts_health_server(server)[health_server] in scripts
+        service scripts_key_mgmt(server)[key_mgmt] in scripts
     end
     group docs(cloud)[Docs]
         service docs_conf(server)[conf] in docs
-    end
-    group scripts(cloud)[Scripts]
-        service scripts_health_server(server)[health_server] in scripts
-        service scripts_key_mgmt(server)[key_mgmt] in scripts
-        service scripts_auth(server)[auth] in scripts
     end
 ```
 
@@ -79,73 +79,91 @@ architecture-beta
 
 ```mermaid
 classDiagram
-    class tests_test_benchmark_TestPercentile {
-        +test_empty_data()
-        +test_single_value()
-        +test_p50_even_count()
-        +test_p50_odd_count()
-        +test_p95()
+    class tests_test_gateway_TestGetCorsHeaders {
+        +test_cors_disabled_returns_empty(monkeypatch)
+        +test_cors_wildcard_returns_star(monkeypatch)
+        +test_cors_specific_origin_allowed(monkeypatch)
+        +test_cors_specific_origin_denied(monkeypatch)
+        +test_cors_multiple_origins(monkeypatch)
     }
-    class tests_test_benchmark_TestComputeStats {
-        +test_empty_input()
-        +test_single_value()
-        +test_multiple_values()
-        +test_all_keys_present()
-        +test_all_same_values()
+    class tests_test_gateway_TestBuildCorsHeaderStr {
+        +test_disabled_returns_empty_string(monkeypatch)
+        +test_enabled_returns_crlf_joined(monkeypatch)
+        +test_denied_origin_returns_empty(monkeypatch)
     }
-    class tests_test_benchmark_TestParseSSETokens {
-        +test_empty_input()
-        +test_done_sentinel()
-        +test_single_token()
-        +test_multiple_tokens()
-        +test_empty_delta()
+    class tests_test_gateway_TestCorsEnabled {
+        +test_disabled_when_empty(monkeypatch)
+        +test_enabled_with_origin(monkeypatch)
+        +test_wildcard_detected(monkeypatch)
     }
-    class tests_test_benchmark_TestCountTokensApprox {
-        +test_empty()
-        +test_single_word()
-        +test_multiple_words()
-        +test_extra_whitespace()
+    class tests_test_gateway_TestWantsPrometheus {
+        +test_empty_accept(monkeypatch)
+        +test_json_accept(monkeypatch)
+        +test_text_plain_accept(monkeypatch)
+        +test_openmetrics_accept(monkeypatch)
+        +test_mixed_accept_with_text_plain(monkeypatch)
     }
-    class tests_test_benchmark_TestFormatTextOutput {
-        +test_gateway_only()
-        +test_inference_only()
-        +test_both()
-        +test_none_both()
+    class tests_test_gateway_TestMetricsToPrometheus {
+        +test_default_metrics(monkeypatch)
+        +test_metrics_with_values(monkeypatch)
+        +test_prometheus_format_lines(monkeypatch)
+        +test_uptime_reflects_start_time(monkeypatch)
     }
-    class tests_test_benchmark_TestFormatJsonOutput {
-        +test_gateway_only()
-        +test_inference_only()
-        +test_valid_json()
-        +test_empty_both()
+    class tests_test_gateway_TestMetricsToDict {
+        +test_default_values(monkeypatch)
+        +test_values_preserved(monkeypatch)
     }
-    class tests_test_benchmark_TestBuildParser {
-        +test_required_url()
-        +test_minimal_args()
-        +test_all_args()
-        +test_invalid_output_format()
+    class tests_test_gateway_TestOptionsHandling {
+        +test_options_response_format_with_cors(monkeypatch)
+        +test_options_response_without_cors(monkeypatch)
     }
-    class tests_test_benchmark_TestParseUrl {
-        +test_http_default_port()
-        +test_https_default_port()
-        +test_custom_port()
-        +test_root_path()
-        +test_query_string()
+    class tests_test_gateway_TestHandlePingCors {
+        +test_ping_with_cors(monkeypatch)
+        +test_ping_without_cors(monkeypatch)
     }
-    class tests_test_benchmark_TestFormatHelpers {
-        +test_fmt_ms()
-        +test_fmt_s()
+    class tests_test_gateway_TestHandleMetricsFormats {
+        +test_metrics_json_default(monkeypatch)
+        +test_metrics_prometheus_text_plain(monkeypatch)
+        +test_metrics_prometheus_openmetrics(monkeypatch)
+        +test_metrics_json_with_application_json(monkeypatch)
+        +test_metrics_with_cors(monkeypatch)
     }
-    class tests_test_benchmark_TestOpenConnection {
+    class tests_test_gateway_TestQueueConfig {
+        +test_default_max_concurrent(monkeypatch)
+        +test_custom_max_concurrent(monkeypatch)
+        +test_default_max_queue_size(monkeypatch)
+        +test_custom_max_queue_size(monkeypatch)
+        +test_semaphore_created_with_correct_value(monkeypatch)
     }
-    class tests_test_benchmark_TestSendRequest {
+    class tests_test_gateway_TestQueueFullResponse {
+        +test_503_status_line(monkeypatch)
+        +test_retry_after_header(monkeypatch)
+        +test_json_body_format(monkeypatch)
+        +test_content_type_json(monkeypatch)
+        +test_cors_headers_included(monkeypatch)
     }
-    class tests_test_benchmark_TestReadStatusAndHeaders {
+    class tests_test_gateway_TestQueueMetrics {
+        +test_queue_fields_in_to_dict(monkeypatch)
+        +test_queue_rejections_in_to_dict(monkeypatch)
+        +test_queue_wait_time_in_to_dict(monkeypatch)
+        +test_queue_depth_in_prometheus(monkeypatch)
+        +test_queue_rejections_in_prometheus(monkeypatch)
     }
-    class tests_test_benchmark_TestBenchEndpoint {
+    class tests_test_gateway_TestHealthQueueInfo {
+        +test_health_contains_queue_section(monkeypatch)
+        +test_health_queue_active_reflects_semaphore(monkeypatch)
+        +test_health_queue_waiting_reflects_depth(monkeypatch)
     }
-    class tests_test_benchmark_TestRunGatewayBenchmark {
+    class tests_test_gateway_TestConcurrencyLimiting {
+        +test_semaphore_limits_concurrent_proxy_calls(monkeypatch)
+        +test_queue_rejection_when_full(monkeypatch)
+        +test_queue_rejection_increments_metric(monkeypatch)
+        +test_health_endpoints_bypass_queue(monkeypatch)
+        +test_unlimited_queue_never_rejects(monkeypatch)
     }
-    class tests_test_benchmark_TestInferenceRequest {
+    class tests_test_gateway_TestRequestBodySizeConfig {
+        +test_default_max_request_body_size(monkeypatch)
+        +test_custom_max_request_body_size(monkeypatch)
     }
 ```
 
@@ -161,17 +179,17 @@ mindmap
     docs
       conf
     scripts
+      benchmark
       health_server
       key_mgmt
-      auth
-      benchmark
       gateway
+      auth
     tests
-      __init__
-      test_benchmark
       test_gateway
-      test_health_server
       test_key_mgmt
+      test_benchmark
+      test_health_server
+      __init__
 ```
 
 ## Workflow Pipeline Diagram
@@ -190,10 +208,10 @@ flowchart TD
 
 ```mermaid
 graph TD
-    cd[CD]
     docs[Documentation]
-    release[Release]
     ci[CI]
+    cd[CD]
+    release[Release]
 ```
 
 ## Workflow Jobs Diagram
